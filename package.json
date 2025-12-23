@@ -1,0 +1,545 @@
+{
+    "name": "better-pest",
+    "displayName": "Better Pest",
+    "description": "A better Pest test runner",
+    "version": "0.1.0",
+    "publisher": "dply",
+    "engines": {
+        "vscode": "^1.60.0"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/m1guelpf/better-pest.git"
+    },
+    "icon": "icon.png",
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onStartupFinished",
+        "onCommand:better-pest.run",
+        "onCommand:better-pest.run-file",
+        "onCommand:better-pest.run-suite",
+        "onCommand:better-pest.run-previous",
+        "onLanguage:php"
+    ],
+    "main": "./src/extension",
+    "contributes": {
+        "commands": [
+            {
+                "command": "better-pest.showMenu",
+                "title": "Better Pest",
+                "icon": "$(beaker)"
+            },
+            {
+                "command": "better-pest.run",
+                "title": "Better Pest: run",
+                "category": "Better Pest"
+            },
+            {
+                "command": "better-pest.run-file",
+                "title": "Better Pest: run file",
+                "category": "Better Pest"
+            },
+            {
+                "command": "better-pest.run-suite",
+                "title": "Better Pest: run suite",
+                "category": "Better Pest"
+            },
+            {
+                "command": "better-pest.run-previous",
+                "title": "Better Pest: run previous",
+                "category": "Better Pest"
+            },
+            {
+                "command": "better-pest.refreshTestView",
+                "title": "Better Pest: Refresh Test View",
+                "icon": "$(refresh)"
+            },
+            {
+                "command": "better-pest.runTestFromTree",
+                "title": "Better Pest: Run Test File from Tree",
+                "icon": "$(play)"
+            },
+            {
+                "command": "better-pest.debugTestFromTree",
+                "title": "Better Pest: Debug Test File from Tree",
+                "icon": "$(debug)"
+            },
+            {
+                "command": "better-pest.generateTest",
+                "title": "Better Pest: Generate Test",
+                "icon": "$(beaker)"
+            },
+            {
+                "command": "better-pest.addTestCase",
+                "title": "Better Pest: Add Test Case",
+                "icon": "$(add)"
+            },
+            {
+                "command": "better-pest.viewTests",
+                "title": "Better Pest: View Tests",
+                "icon": "$(eye)"
+            },
+            {
+                "command": "better-pest.toggleWatchMode",
+                "title": "Better Pest: Toggle Watch Mode",
+                "icon": "$(watch)"
+            },
+            {
+                "command": "better-pest.goToTest",
+                "title": "Better Pest: Go to Test",
+                "icon": "$(arrow-right)"
+            },
+            {
+                "command": "better-pest.goToSource",
+                "title": "Better Pest: Go to Source",
+                "icon": "$(arrow-left)"
+            },
+            {
+                "command": "better-pest.showSlowTests",
+                "title": "Better Pest: Show Slow Tests",
+                "icon": "$(clock)"
+            },
+            {
+                "command": "better-pest.showFailedTests",
+                "title": "Better Pest: Show Failed Tests",
+                "icon": "$(error)"
+            },
+            {
+                "command": "better-pest.clearTestResults",
+                "title": "Better Pest: Clear Test Results"
+            },
+            {
+                "command": "better-pest.searchTests",
+                "title": "Better Pest: Search Tests",
+                "icon": "$(search)"
+            },
+            {
+                "command": "better-pest.retryFailedTests",
+                "title": "Better Pest: Retry Failed Tests",
+                "icon": "$(sync)"
+            },
+            {
+                "command": "better-pest.showStatistics",
+                "title": "Better Pest: Show Statistics Dashboard",
+                "icon": "$(graph)"
+            },
+            {
+                "command": "better-pest.showTestHistory",
+                "title": "Better Pest: Show Test History",
+                "icon": "$(history)"
+            },
+            {
+                "command": "better-pest.showFlakyTests",
+                "title": "Better Pest: Show Flaky Tests",
+                "icon": "$(warning)"
+            },
+            {
+                "command": "better-pest.generateLaravelFeatureTest",
+                "title": "Better Pest: Generate Laravel Feature Test",
+                "icon": "$(beaker)"
+            },
+            {
+                "command": "better-pest.generateLaravelUnitTest",
+                "title": "Better Pest: Generate Laravel Unit Test",
+                "icon": "$(beaker)"
+            },
+            {
+                "command": "better-pest.runFeatureTests",
+                "title": "Better Pest: Run Feature Tests",
+                "icon": "$(play)"
+            },
+            {
+                "command": "better-pest.runUnitTests",
+                "title": "Better Pest: Run Unit Tests",
+                "icon": "$(play)"
+            },
+            {
+                "command": "better-pest.showLaravelInsights",
+                "title": "Better Pest: Show Laravel Test Insights",
+                "icon": "$(graph)"
+            },
+            {
+                "command": "better-pest.generateNamespace",
+                "title": "Better Pest: Generate Namespace",
+                "icon": "$(symbol-namespace)"
+            },
+            {
+                "command": "better-pest.importClass",
+                "title": "Better Pest: Import Class",
+                "icon": "$(add)"
+            },
+            {
+                "command": "better-pest.importAllClasses",
+                "title": "Better Pest: Import All Classes",
+                "icon": "$(add)"
+            },
+            {
+                "command": "better-pest.sortImports",
+                "title": "Better Pest: Sort Imports",
+                "icon": "$(sort-precedence)"
+            },
+            {
+                "command": "better-pest.formatWithPint",
+                "title": "Better Pest: Format with Laravel Pint",
+                "icon": "$(beaker)"
+            },
+            {
+                "command": "better-pest.testPint",
+                "title": "Better Pest: Test Pint Formatting",
+                "icon": "$(check)"
+            },
+            {
+                "command": "better-pest.startErrorLogMonitor",
+                "title": "Better Pest: Start Error Log Monitor",
+                "icon": "$(play)"
+            },
+            {
+                "command": "better-pest.stopErrorLogMonitor",
+                "title": "Better Pest: Stop Error Log Monitor",
+                "icon": "$(stop)"
+            },
+            {
+                "command": "better-pest.clearErrorLogChannel",
+                "title": "Better Pest: Clear Error Log Channel",
+                "icon": "$(clear-all)"
+            }
+        ],
+        "keybindings": [
+            {
+                "key": "cmd+k cmd+r",
+                "command": "better-pest.run"
+            },
+            {
+                "key": "cmd+k cmd+f",
+                "command": "better-pest.run-file"
+            },
+            {
+                "key": "cmd+k cmd+p",
+                "command": "better-pest.run-previous"
+            },
+            {
+                "key": "cmd+shift+t",
+                "command": "better-pest.goToTest"
+            },
+            {
+                "key": "cmd+shift+s",
+                "command": "better-pest.goToSource"
+            },
+            {
+                "key": "cmd+k cmd+w",
+                "command": "better-pest.toggleWatchMode"
+            },
+            {
+                "key": "ctrl+alt+i",
+                "command": "better-pest.importClass",
+                "when": "editorTextFocus && editorLangId == php"
+            },
+            {
+                "key": "ctrl+alt+a",
+                "command": "better-pest.importAllClasses",
+                "when": "editorTextFocus && editorLangId == php"
+            },
+            {
+                "key": "ctrl+alt+s",
+                "command": "better-pest.sortImports",
+                "when": "editorTextFocus && editorLangId == php"
+            },
+            {
+                "key": "ctrl+alt+g",
+                "command": "better-pest.generateNamespace",
+                "when": "editorTextFocus && editorLangId == php"
+            },
+            {
+                "key": "ctrl+alt+b",
+                "command": "better-pest.formatWithPint",
+                "when": "editorTextFocus && editorLangId == php"
+            }
+        ],
+        "configuration": {
+            "title": "Better Pest configuration",
+            "properties": {
+                "better-pest.commandSuffix": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "default": null,
+                    "description": "This string will be appended to the pest command, it's a great place to add flags like '--stop-on-failure'"
+                },
+                "better-pest.pestBinary": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "default": null,
+                    "description": "A custom pest binary. Ex: 'pest', '/usr/local/bin/pest'"
+                },
+                "better-pest.xmlConfigFilepath": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "default": null,
+                    "description": "Absolute path for the PHPUnit XML configuration file"
+                },
+                "better-pest.suiteSuffix": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "default": null,
+                    "description": "Specify options to appended only to the 'run suite' command, for example add options like '--testsuite unit' or '--coverage  --coverage-xml'"
+                },
+                "better-pest.ssh.enable": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Run tests over SSH"
+                },
+                "better-pest.ssh.user": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "default": null,
+                    "description": "The user to connect as when running test via SSH"
+                },
+                "better-pest.ssh.host": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "default": null,
+                    "description": "The hostname to use when running tests via SSH"
+                },
+                "better-pest.ssh.port": {
+                    "type": [
+                        "integer"
+                    ],
+                    "default": 22,
+                    "description": "The port to use when running tests via SSH.  Deprecated, set better-pest.options to '-p[port]' on Linux/Mac, and '-P [port]' on Windows."
+                },
+                "better-pest.ssh.paths": {
+                    "type": "object",
+                    "default": {},
+                    "description": "The SSH path map. Keys are local (host) paths and values are remote (guest) paths."
+                },
+                "better-pest.ssh.binary": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "default": null,
+                    "description": "The path (and flags) to an SSH-compatible binary. If null it will use SSH on *nix and Putty on Windows."
+                },
+                "better-pest.ssh.disableAllOptions": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Do not include any config options in SSH command."
+                },
+                "better-pest.ssh.options": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "default": null,
+                    "description": "Additional command line options to pass to ssh/putty/plink"
+                },
+                "better-pest.docker.enable": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Run tests within a Docker container"
+                },
+                "better-pest.docker.command": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "default": null,
+                    "description": "The Docker command to execute a container. If null, an error will be thrown during execution."
+                },
+                "better-pest.docker.paths": {
+                    "type": "object",
+                    "default": {},
+                    "description": "The docker path map. Keys are local (host) paths and values are remote (container) paths."
+                },
+                "better-pest.watch.enabled": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Enable watch mode to automatically run tests on file save"
+                },
+                "better-pest.watch.testFiles": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Watch test files for changes (default: only source files)"
+                },
+                "better-pest.watch.directories": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "description": "Only watch files in these directories (empty = watch all)"
+                },
+                "better-pest.watch.runMode": {
+                    "type": "string",
+                    "enum": ["file", "suite"],
+                    "default": "file",
+                    "description": "What to run when files change: 'file' runs related test file, 'suite' runs full test suite"
+                },
+                "better-pest.performance.slowTestThreshold": {
+                    "type": "number",
+                    "default": 1000,
+                    "description": "Threshold in milliseconds for considering a test 'slow'"
+                },
+                "better-pest.notifications.enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Enable desktop notifications for test results"
+                },
+                "better-pest.notifications.showSuccess": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Show notifications for passing tests"
+                },
+                "better-pest.notifications.showFailure": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show notifications for failing tests"
+                },
+                "better-pest.notifications.showSlow": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show notifications for slow tests"
+                },
+                "better-pest.retry.maxRetries": {
+                    "type": "number",
+                    "default": 3,
+                    "description": "Maximum number of retry attempts for failed tests"
+                },
+                "better-pest.retry.retryDelay": {
+                    "type": "number",
+                    "default": 1000,
+                    "description": "Delay in milliseconds before retrying a failed test"
+                },
+                "better-pest.retry.autoRetry": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Automatically retry failed tests without prompting"
+                }
+            }
+        },
+        "problemMatchers": [
+            {
+                "name": "pest",
+                "owner": "php",
+                "fileLocation": "absolute",
+                "pattern": [
+                    {
+                        "regexp": "^\\d+\\)\\s.*$"
+                    },
+                    {
+                        "regexp": "^(.*)$",
+                        "message": 1
+                    },
+                    {
+                        "regexp": "^(.*):(\\d+)$",
+                        "file": 1,
+                        "location": 2
+                    }
+                ]
+            }
+        ],
+        "taskDefinitions": [
+            {
+                "type": "pest",
+                "required": [
+                    "task"
+                ],
+                "properties": {
+                    "task": {
+                        "type": "string",
+                        "description": "The task to execute"
+                    }
+                }
+            }
+        ],
+        "views": {
+            "explorer": [
+                {
+                    "id": "better-pest.testView",
+                    "name": "Pest Tests"
+                }
+            ]
+        },
+        "menus": {
+            "commandPalette": [
+                {
+                    "command": "better-pest.showMenu",
+                    "title": "Better Pest",
+                    "when": "true"
+                }
+            ],
+            "menubar/tools": [
+                {
+                    "command": "better-pest.showMenu",
+                    "title": "Better Pest",
+                    "when": "true"
+                }
+            ],
+            "view/title": [
+                {
+                    "command": "better-pest.refreshTestView",
+                    "when": "view == better-pest.testView",
+                    "group": "navigation"
+                }
+            ],
+            "view/item/context": [
+                {
+                    "command": "better-pest.runTestFromTree",
+                    "when": "view == better-pest.testView && viewItem == testFile",
+                    "group": "inline",
+                    "title": "Run Test File",
+                    "icon": "$(play)"
+                },
+                {
+                    "command": "better-pest.debugTestFromTree",
+                    "when": "view == better-pest.testView && viewItem == testFile",
+                    "group": "inline",
+                    "title": "Debug Test File",
+                    "icon": "$(debug)"
+                }
+            ],
+            "view/item/actions": [
+                {
+                    "command": "better-pest.runTestFromTree",
+                    "when": "view == better-pest.testView && viewItem == testFile",
+                    "group": "inline@1"
+                },
+                {
+                    "command": "better-pest.debugTestFromTree",
+                    "when": "view == better-pest.testView && viewItem == testFile",
+                    "group": "inline@2"
+                }
+            ]
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "echo 'No compilation needed - using plain JavaScript'",
+        "watch": "echo 'No watch needed - using plain JavaScript'",
+        "test": "node ./node_modules/vscode/bin/test"
+    },
+    "devDependencies": {
+        "@types/mocha": "^10.0.0",
+        "@types/node": "^18.0.0",
+        "@types/vscode": "^1.60.0",
+        "eslint": "^8.0.0",
+        "mocha": "^10.0.0",
+        "typescript": "^5.0.0"
+    },
+    "dependencies": {
+        "find-up": "^4.1.0"
+    }
+}
